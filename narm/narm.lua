@@ -275,9 +275,15 @@ function NARM:Update()
 
     if self.averageText then
         if NARM_DB.enabled and count > 0 then
+            if self.averageFrame then
+                self.averageFrame:Show()
+            end
             self.averageText:SetText("|cffffd200평균 아이템 레벨:|r " .. string.format("%.1f", total / count))
         else
             self.averageText:SetText("")
+            if self.averageFrame then
+                self.averageFrame:Hide()
+            end
         end
     end
 end
@@ -299,11 +305,20 @@ function NARM:CreateToggle()
     _G[toggle:GetName() .. "Text"]:SetText("장비 정보 표시")
     _G[toggle:GetName() .. "Text"]:SetTextColor(1, 0.82, 0)
 
-    local average = PaperDollFrame:CreateFontString(nil, "OVERLAY")
-    average:SetFont(STANDARD_TEXT_FONT, 10, "OUTLINE")
-    average:SetPoint("LEFT", toggle, "RIGHT", 98, 0)
+    local averageFrame = CreateFrame("Frame", "NARMAverageFrame", CharacterFrame or PaperDollFrame)
+    averageFrame:SetSize(180, 24)
+    averageFrame:SetFrameStrata("HIGH")
+    averageFrame:SetFrameLevel((PaperDollFrame:GetFrameLevel() or 1) + 80)
+    averageFrame:EnableMouse(false)
+    averageFrame:SetPoint("TOP", CharacterModelFrame or PaperDollFrame, "TOP", 0, -10)
+
+    local average = averageFrame:CreateFontString(nil, "OVERLAY")
+    average:SetFont(STANDARD_TEXT_FONT, 12, "OUTLINE")
+    average:SetJustifyH("CENTER")
+    average:SetAllPoints(averageFrame)
 
     self.toggle = toggle
+    self.averageFrame = averageFrame
     self.averageText = average
 end
 
