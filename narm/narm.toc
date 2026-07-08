@@ -1,0 +1,9 @@
+## Interface: 50400
+## Title: 나비장비확인
+## Version: 0.1.0-mop548
+## Notes: 캐릭터창 장비에 아이템 레벨, 마법부여, 보석 상태를 표시합니다.
+## Author: made by kimnabi88
+## SavedVariables: NARM_DB
+## IconTexture: Interface\Icons\INV_Enchant_EssenceCosmicGreater
+
+narm.lua
